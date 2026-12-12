@@ -1,0 +1,75 @@
+﻿@import "tailwindcss";
+
+:root { --ink:#171934; --muted:#636b83; --accent:#5143d9; --line:#dfe3ef }
+body { color:var(--ink); font: 15px/1.55 "Segoe UI", Arial, sans-serif }
+button, summary { cursor:pointer }
+button { font-weight:600; color:var(--accent) }
+button:hover { color:#342398 }
+button:disabled { opacity:.55; cursor:not-allowed }
+:focus-visible { outline:3px solid #8377ff; outline-offset:3px }
+p { color:var(--muted) }
+.brand { display:flex; align-items:center; gap:11px; font-size:23px; font-weight:700; letter-spacing:-1px }
+.access { display:grid; grid-template-columns: 49% 1fr; min-height:100svh }
+.showcase { position:relative; isolation:isolate; overflow:hidden; padding:clamp(36px,5vw,96px); color:white; background:radial-gradient(ellipse at 85% 110%,#6452ed,transparent 64%),linear-gradient(135deg,#101335,#28216a); display:flex; flex-direction:column }
+.waves { position:absolute; bottom:-4%; left:0; width:100%; height:43%; z-index:-1; fill:none; stroke:#a5e8ff; stroke-opacity:.42; stroke-width:1 }
+.pitch { margin:auto 0; padding:64px 0 19vh }
+.pitch .eyebrow { color:#a9eedf; font-size:12px; text-transform:uppercase; letter-spacing:2px; font-weight:600 }
+.pitch h1 { font-size:clamp(36px,4.25vw,84px); font-weight:650; letter-spacing:-.055em; line-height:1.09; margin:24px 0 }
+.pitch span { color:#c3bcff }
+.pitch p:last-child { max-width:410px; font-size:18px; line-height:1.7; color:#d5d7fa }
+.account { display:grid; place-items:center; padding:48px 7% }
+.account>div { width:min(100%,400px) }
+.account .brand { display:none }
+.account h2,.chat h1 { font-size:clamp(30px,3vw,38px); letter-spacing:-1.5px; font-weight:700; line-height:1.25; margin-bottom:8px }
+.account form { margin:34px 0 24px }
+label { display:block; font-size:14px; font-weight:600; margin:20px 0 8px }
+.account input,.outline { border:1px solid #ccd2e1; border-radius:10px; box-shadow:0 2px 4px #11195706 }
+.account input { width:100%; height:50px; padding:0 15px }
+.account input:focus,.chat form:focus-within { outline:0; border-color:#7365ef; box-shadow:0 0 0 4px #6858ff14 }
+.password { position:relative }
+.password input { padding-right:50px }
+.password button { position:absolute; top:0; right:0; padding:15px; color:var(--muted) }
+.primary { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; margin-top:24px; background:var(--accent); color:white; border-radius:10px; padding:12px 18px; box-shadow:0 4px 10px #5143d91c }
+.primary:hover:not(:disabled) { background:#4031c1; color:white }
+.primary span { font-size:20px; line-height:1 }
+.switch { text-align:center; font-size:14px }
+.notice { background:#e5faf1; color:#126446; border-radius:10px; padding:12px; margin:16px 0; overflow-wrap:anywhere }
+.notice.error { color:#a72040; background:#ffedf2 }
+
+.workspace { display:grid; grid-template-columns:clamp(285px,26vw,390px) minmax(0,1fr); grid-template-rows:auto 1fr; min-height:100svh }
+header { grid-column:1/-1; display:flex; align-items:center; gap:18px; padding:19px 3vw; border-bottom:1px solid var(--line) }
+header span { margin-left:auto; color:var(--muted); overflow:hidden; text-overflow:ellipsis; font-size:14px }
+.outline { white-space:nowrap; padding:7px 15px; font-size:14px; color:var(--ink) }
+aside { padding:32px 24px; background:#f7f8fd; border-right:1px solid var(--line); overflow-wrap:anywhere }
+.workspace h2,.result h3 { font-weight:650; font-size:18px; letter-spacing:-.4px; margin-bottom:16px }
+small { background:#e6e4fc; color:#463ab6; padding:3px 9px; font-size:13px; border-radius:12px; margin-left:5px }
+.choose { width:100%; background:white; border:1px dashed #9c98dc; border-radius:10px; padding:20px 12px; margin:4px 0 14px }
+.choose:hover { background:#efedff }
+aside .primary { margin:0 0 14px }
+aside p,article button { font-size:13px }
+article { padding:17px 0; border-top:1px solid var(--line) }
+article button { padding:8px 12px 0 0 }
+article button:last-child { color:#b13150 }
+.chat { padding:clamp(36px,8vh,90px) 6%; overflow-wrap:anywhere }
+.chat>div { margin:auto; max-width:760px }
+.chat svg { margin:6vh 0 18px }
+.chat form { border:1px solid #cfd3e9; padding:18px; border-radius:18px; margin:26px 0; box-shadow:0 12px 35px #28216a0b }
+textarea { width:100%; resize:vertical; outline:none!important; min-height:66px; font-size:16px }
+.chat button { margin:8px 0 0 auto; width:auto; font-size:14px }
+.result p { white-space:pre-wrap; line-height:1.8; color:#373b55 }
+.result h3 { margin-top:28px }
+details { border-top:1px solid var(--line); padding:14px 0; font-size:14px }
+summary { font-weight:600; color:var(--accent) }
+details p { margin-top:12px }
+@media(max-width:800px) {
+  .access { display:block }
+  .showcase { display:none }
+  .account { min-height:100svh; background:linear-gradient(#f3f1ff,white 38%) }
+  .account .brand { display:flex; margin-bottom:50px }
+  .workspace { display:block }
+  header { padding:16px; gap:10px }
+  header span { font-size:0 }
+  aside { padding:18px; max-height:38svh; overflow:auto; border-bottom:1px solid var(--line) }
+  .chat svg { margin-top:0 }
+  .account input { font-size:16px }
+}
