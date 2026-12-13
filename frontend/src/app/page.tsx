@@ -184,6 +184,8 @@ export default function Home() {
 
   // Logout
   async function handleLogout() {
+    if (busy) return;
+    setLoading(true);
     if (session) {
       try {
         await apiRequest(
@@ -209,6 +211,14 @@ export default function Home() {
 
     setSession(null);
     setUser(null);
+    setQuestion("");
+    setFile(null);
+    setEmail("");
+    setPassword("");
+    setShowPassword(false);
+    setIsSignup(false);
+    setError("");
+    setLoading(false);
     setDocuments([]);
     setAnswer("");
     setSources([]);
