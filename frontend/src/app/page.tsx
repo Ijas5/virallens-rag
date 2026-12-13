@@ -150,11 +150,22 @@ export default function Home() {
         body: JSON.stringify({ email, password })
       });
 
-      if (!data.session) {
+      // Signup can return a session when email confirmation is disabled.
+      // Only an explicit login should open the workspace.
+      if (isSignup) {
+        setIsSignup(false);
+        setPassword("");
+        setShowPassword(false);
         setMessage(
-          data.message ||
-            "Please confirm your email before logging in."
+          data.session
+            ? "Account created successfully. Please log in."
+            : "Account created. Please confirm your email before logging in."
         );
+        return;
+      }
+
+      if (!data.session) {
+        setError("Login failed. Please try again.");
         return;
       }
 
